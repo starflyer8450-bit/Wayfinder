@@ -1,0 +1,302 @@
+:root {
+  --bg: #111315;
+  --panel: #1a1d21;
+  --panel-2: #20242a;
+  --border: #2d333b;
+  --border-strong: #4a5460;
+  --text: #e7e2d8;
+  --muted: #a9a297;
+  --accent: #bfa36a;
+  --accent-2: #8f7750;
+  --success: #6f8f72;
+  --danger: #8f5f5f;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --space: 14px;
+  --space-lg: 20px;
+  --space-xl: 28px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+body {
+  line-height: 1.45;
+}
+
+#app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 14px 40px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 1.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 12px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(191, 163, 106, 0.18);
+}
+
+button {
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #252a31 0%, #1e2328 100%);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.06s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.buttonPrimary {
+  background: linear-gradient(180deg, #4e4330 0%, #3e3527 100%);
+  border-color: var(--accent-2);
+  color: #f2eadc;
+}
+
+.buttonPrimary:hover {
+  border-color: var(--accent);
+}
+
+.buttonSuccess {
+  background: linear-gradient(180deg, #3c4d3f 0%, #2f3d31 100%);
+  border-color: #58705b;
+}
+
+.buttonDanger {
+  background: linear-gradient(180deg, #563737 0%, #442b2b 100%);
+  border-color: #7a5050;
+}
+
+.buttonSecondary {
+  background: linear-gradient(180deg, #2d333a 0%, #23282e 100%);
+}
+
+.panel,
+.card,
+.selectableRow,
+.summaryCard,
+.emptyState {
+  background: linear-gradient(180deg, var(--panel) 0%, #171a1e 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 24px var(--shadow);
+}
+
+.panel {
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  position: relative;
+}
+
+.panel::before {
+  content: "";
+  display: block;
+  height: 1px;
+  width: 72px;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.summaryRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 16px 0 18px;
+}
+
+.summaryCard {
+  padding: 14px;
+  min-height: 72px;
+}
+
+.summaryCard strong {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+}
+
+.actionList {
+  display: grid;
+  gap: 14px;
+}
+
+.card,
+.selectableRow {
+  padding: 16px;
+  position: relative;
+}
+
+.card h3,
+.selectableRow h3 {
+  margin-bottom: 8px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.emptyState {
+  padding: 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tagChipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tagChip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #4a4f56;
+  background: #252a30;
+  color: var(--text);
+  font-size: 0.84rem;
+}
+
+.tagChip:hover {
+  border-color: var(--accent);
+}
+
+selectableRow,
+.card,
+.summaryCard {
+  overflow: hidden;
+}
+
+.card::after,
+.selectableRow::after,
+.summaryCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.card .buttonRow,
+.selectableRow .buttonRow {
+  margin-top: 14px;
+}
+
+#preferredTagSelect {
+  margin-top: 8px;
+}
+
+.summaryCard .meta {
+  display: inline-block;
+  margin-top: 6px;
+}
+
+@media (max-width: 560px) {
+  #app {
+    padding: 14px 10px 32px;
+  }
+
+  .panel,
+  .card,
+  .selectableRow,
+  .summaryCard,
+  .emptyState {
+    border-radius: 12px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .buttonRow {
+    flex-direction: column;
+  }
+
+  .tagChip {
+    width: auto;
+  }
+}
